@@ -38,8 +38,8 @@ jobs:
           import re, pathlib, sys
           s = pathlib.Path('axioms.txt').read_text()
           groups = re.findall(r'depends on axioms: \[(.*?)\]', s, flags=re.S)
-          if len(groups) != 3:
-              print("expected 3 axiom reports, got", len(groups)); sys.exit(1)
+          if len(groups) != 5:
+              print("expected 5 axiom reports, got", len(groups)); sys.exit(1)
           for group in groups:
               axs = set(x.strip() for x in group.split(',') if x.strip())
               if not axs <= {'propext', 'Classical.choice', 'Quot.sound'}:
