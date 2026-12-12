@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT — not submitted. Palomar submission is Sven's per-action decision.
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 351: {p(n)+1/n} is strongly complete"
+  description: >-
+    Lean 4 formalization of Erdős Problem 351 as stated in
+    google-deepmind/formal-conjectures (351.lean, main 9c07ad10):
+    erdos_351 (all non-constant rational p, positive leading
+    coefficient), variants.X and variants.X_sq. Lean formalization by
+    Opus 4.7 / GPT-5.5 Pro / Pawan Sasanka Ammanamanchi ported in
+    Solution/Port.lean; X/X_sq are instances. Classical
+    formalization/port — not new mathematics, not conditional.
+  authors: ["Pawan Sasanka Ammanamanchi", "Sven Hardy Benson"]
+  license: "Apache-2.0 (upstream Shashi456/erdos-formalizations); plby/lean-proofs copy carries no license file"
+  responsible_maintainers: ["Sven Hardy Benson"]
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B13", "11P81"]
+sources:
+  - title: "Erdős Problem 351 forum solution (GPT-5.5 Pro, Liam Price, Kevin Barreto)"
+    authors: ["Liam Price", "Kevin Barreto"]
+    id: "EP351"
+    type: "paper"
+    location: "https://www.erdosproblems.com/forum/thread/351"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+related_formalizations:
+  - id: "https://github.com/Shashi456/erdos-formalizations/blob/main/Erdos/P283/Proof_flat.lean"
+    relationship: "adapts"
+    note: "Via plby/lean-proofs src/latest/Util/PolynomialEgyptianSums.lean, ported verbatim; see PORT-CHANGES.md."
