@@ -33,8 +33,33 @@ protected theorem erdos_351.variants.X : HasCompleteImage X :=
 
 theorem erdos_351.variants.X_sq : HasCompleteImage (X ^ 2) :=
   erdos_351 (X ^ 2) (by simp) (by simp)
+
+/-- Supplementary classical tail (not a formal-conjectures variant):
+negative leading coefficient makes the image set not strongly complete.
+This is the impossibility half already proved in the ported file; it is
+exposed here under the fc definitions. -/
+theorem erdos_351.variants.negative_leadingCoeff (P : ℚ[X])
+    (hP : P.leadingCoeff < 0) : ¬ HasCompleteImage P :=
+  PolynomialEgyptianSums.not_strongly_complete_of_neg_leadingCoeff P hP
+
+/-- Exact sign classification: complete image iff `P = 0` or the leading
+coefficient is positive. Supplementary classical corollary, not a new
+resolution and not a registry row. -/
+theorem hasCompleteImage_iff (P : ℚ[X]) :
+    HasCompleteImage P ↔ P = 0 ∨ 0 < P.leadingCoeff := by
+  constructor
+  · intro h
+    rcases lt_trichotomy P.leadingCoeff 0 with hneg | hzero | hpos
+    · exact absurd h (erdos_351.variants.negative_leadingCoeff P hneg)
+    · left
+      exact Polynomial.leadingCoeff_eq_zero.mp hzero
+    · right; exact hpos
+  · intro h
+    exact PolynomialEgyptianSums.corollary_7 P h
 end Erdos351
 
 #print axioms Erdos351.erdos_351
 #print axioms Erdos351.erdos_351.variants.X
 #print axioms Erdos351.erdos_351.variants.X_sq
+#print axioms Erdos351.erdos_351.variants.negative_leadingCoeff
+#print axioms Erdos351.hasCompleteImage_iff
