@@ -13,7 +13,7 @@ project:
     Solution/Port.lean; X/X_sq are instances. Classical
     formalization/port — not new mathematics, not conditional.
   authors: ["Pawan Sasanka Ammanamanchi", "Sven Hardy Benson"]
-  license: "Apache-2.0 (upstream Shashi456/erdos-formalizations); plby/lean-proofs copy carries no license file"
+  license: "Apache-2.0"
   responsible_maintainers: ["Sven Hardy Benson"]
 classification:
   arxiv: ["math.NT"]

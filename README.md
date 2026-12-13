@@ -19,3 +19,8 @@ Supplementary (not an fc variant / not a registry row):
 classification `hasCompleteImage_iff` (`P = 0` or positive leading
 coefficient), exposed from the ported impossibility proof. Classical
 formalization/port only; Apache-2.0 upstream attribution unchanged.
+
+## License
+
+Apache License 2.0 — see `LICENSE`. Attribution and license scope
+for copied/ported material: see `NOTICE.md`.
